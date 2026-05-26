@@ -1,0 +1,21 @@
+[Unit]
+Description=Mikrocata API
+After=network.target network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=mikrocata
+Group=mikrocata
+WorkingDirectory=/opt/mikrocata
+EnvironmentFile=/opt/mikrocata/.env
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 /opt/mikrocata/main.py
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=mikrocata-api
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,16 @@
+.git
+.gitignore
+.venv
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+data/
+backups/
+.vscode/
+tests/
+README.ru.md
+INSTALL.ru.md

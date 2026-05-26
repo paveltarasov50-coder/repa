@@ -1,0 +1,36 @@
+services:
+  mikrocata-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: mikrocata-api
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      SURICATA_LOG_DIRECTORY: /suricata-logs
+      APP_DATABASE_URL: sqlite:////app/data/mikrocata.db
+      APP_STATE_DIRECTORY: /app/data
+    ports:
+      - "${APP_PORT:-8080}:8080"
+    volumes:
+      - ./data:/app/data
+      - ${SURICATA_HOST_LOG_DIR:-/opt/SELKS/docker/containers-data/suricata/logs}:/suricata-logs:ro
+    command: ["python", "main.py"]
+
+  mikrocata-worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: mikrocata-worker
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      SURICATA_LOG_DIRECTORY: /suricata-logs
+      APP_DATABASE_URL: sqlite:////app/data/mikrocata.db
+      APP_STATE_DIRECTORY: /app/data
+    volumes:
+      - ./data:/app/data
+      - ${SURICATA_HOST_LOG_DIR:-/opt/SELKS/docker/containers-data/suricata/logs}:/suricata-logs:ro
+    command: ["python", "worker.py"]

@@ -1,0 +1,49 @@
+# Environment and local secrets
+.env
+.env.*
+!.env.example
+
+# Python caches and test artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local editors and OS junk
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# Runtime state
+data/
+*.db
+*.sqlite
+*.sqlite3
+*.log
+
+# Local backups and scratch files
+backups/
+
+# Virtual environments
+.venv/
+venv/
+
+# Build and packaging
+build/
+dist/
+*.egg-info/
+
+# Optional legacy docs/scripts not used by the rebuilt app
+/config.py
+mikrotik/
+suricata/
+telegram/
+utils/
+mikrocata.service
+QUICK_START.md
+DEPLOYMENT.md
+install.sh
+setup-environment.sh
+deploy-to-server.sh
